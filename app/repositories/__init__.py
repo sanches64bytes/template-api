@@ -1,0 +1,1 @@
+"""Repositórios que gerenciam as operações CRUD das entidades do banco de dados."""
