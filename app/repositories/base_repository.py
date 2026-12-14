@@ -26,8 +26,6 @@ class BaseRepository[
         return await self.session.get(self.model, id)
 
     async def update(self, model: ModelT, **fields) -> ModelT | None:
-        if not fields:
-            return model
         for name, value in fields.items():
             setattr(model, name, value)
         await self.session.flush()
