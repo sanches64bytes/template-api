@@ -3,9 +3,9 @@ from . import (tasks, )
 
 
 router = APIRouter()
-router.include_router("/tasks", tasks.router)
+router.include_router(tasks.router, prefix="/tasks")
 
 
-@router.get("/hello")
+@router.get("/hello/")
 def hello():
     return "Olá, mundo!"

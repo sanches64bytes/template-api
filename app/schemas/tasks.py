@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 class CreateTaskSchema(BaseModel):
     name: str
-    description: str
+    description: str | None
 
 
 class ResponseTaskSchema(BaseModel):
