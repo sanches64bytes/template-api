@@ -1,1 +1,4 @@
-__version__ = "v1.0.0"
+from .project import load_pyproject
+
+
+__version__ = load_pyproject()["project"]["version"]
