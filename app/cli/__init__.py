@@ -1,0 +1,1 @@
+"""Define os comandos da interface de linha de comando do projeto."""
