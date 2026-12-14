@@ -1,6 +1,8 @@
 """Exemplifica como integrar uma rota a um serviço. Pode ser removido ao adaptar o projeto."""
 
+from uuid import UUID
 from fastapi import APIRouter, status
+
 from app.dependencies.database import DatabaseSession
 from app.schemas.tasks import CreateTaskSchema, ResponseTaskSchema
 from app.services.task_service import TaskService
@@ -16,5 +18,28 @@ router = APIRouter(tags=["tasks"])
 async def create_task(payload: CreateTaskSchema, session: DatabaseSession):
     service = TaskService(session)
     task = await service.create_task(payload)
+    await session.commit()
+    return task
+
+
+@router.get(
+    "/{task_id}/",
+    response_model=ResponseTaskSchema,
+    status_code=status.HTTP_200_OK,
+)
+async def fetch_task(task_id: UUID, session: DatabaseSession):
+    service = TaskService(session)
+    task = await service.fetch_task(task_id)
+    return task
+
+
+@router.post(
+    "/{task_id}/complete/",
+    response_model=ResponseTaskSchema,
+    status_code=status.HTTP_200_OK
+)
+async def complete_task(task_id: UUID, session: DatabaseSession):
+    service = TaskService(session)
+    task = await service.complete_task(task_id)
     await session.commit()
     return task

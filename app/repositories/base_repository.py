@@ -20,6 +20,7 @@ class BaseRepository[
     async def create(self, model: ModelT) -> ModelT:
         self.session.add(model)
         await self.session.flush()
+        await self.session.refresh(model)
         return model
 
     async def get(self, id: IdT) -> ModelT | None:
@@ -29,6 +30,7 @@ class BaseRepository[
         for name, value in fields.items():
             setattr(model, name, value)
         await self.session.flush()
+        await self.session.refresh(model)
         return model
 
     async def delete(self, model: ModelT):        

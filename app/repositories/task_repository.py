@@ -5,7 +5,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.task import Task
-from .base_repository import BaseRepository, EmptyType, EMPTY
+from .base_repository import BaseRepository
 
 
 class TaskRepository(BaseRepository[Task, UUID]):
