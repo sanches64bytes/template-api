@@ -15,4 +15,6 @@ router = APIRouter(tags=["tasks"])
 )
 async def create_task(payload: CreateTaskSchema, session: DatabaseSession):
     service = TaskService(session)
-    return await service.create_task(payload)
+    task = await service.create_task(payload)
+    await session.commit()
+    return task

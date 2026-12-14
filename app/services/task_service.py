@@ -1,3 +1,5 @@
+"""Demonstra como implementar um serviço. Pode ser removido ao adaptar o projeto."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Task
