@@ -12,6 +12,6 @@ class TaskNotFound(AppError):
 
 
 class TaskIsAlreadyCompleted(AppError):
-    status_code = status.HTTP_400_BAD_REQUEST
+    status_code = status.HTTP_409_CONFLICT
     error_code = "task_is_alread_completed"
     message = "Esta tarefa já foi concluída."

@@ -6,6 +6,8 @@ from fastapi import APIRouter, status
 from app.dependencies.database import DatabaseSession
 from app.schemas.tasks import CreateTaskSchema, ResponseTaskSchema
 from app.services.task_service import TaskService
+from app.errors.app import AppErrorSchema
+    
 
 router = APIRouter(tags=["tasks"])
 
@@ -26,6 +28,12 @@ async def create_task(payload: CreateTaskSchema, session: DatabaseSession):
     "/{task_id}/",
     response_model=ResponseTaskSchema,
     status_code=status.HTTP_200_OK,
+    responses={
+        404: {
+            'model': AppErrorSchema,
+            'description': 'Tarefa não encotrada.'
+        }
+    }
 )
 async def fetch_task(task_id: UUID, session: DatabaseSession):
     service = TaskService(session)
@@ -36,7 +44,17 @@ async def fetch_task(task_id: UUID, session: DatabaseSession):
 @router.post(
     "/{task_id}/complete/",
     response_model=ResponseTaskSchema,
-    status_code=status.HTTP_200_OK
+    status_code=status.HTTP_200_OK,
+    responses={
+        404: {
+            'model': AppErrorSchema,
+            'description': 'Tarefa não encotrada.'
+        },
+        409:  {
+            'model': AppErrorSchema,
+            'description': 'Tarefa já está completa.'
+        },
+    }
 )
 async def complete_task(task_id: UUID, session: DatabaseSession):
     service = TaskService(session)

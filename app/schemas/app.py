@@ -1,6 +1,11 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class AppErrorSchema(BaseModel):
-    code: str
-    message: str
+    error_code: str = Field(
+        description="Código de erro."
+    )
+
+    detail: str = Field(
+        description="Descrição do erro."
+    )
