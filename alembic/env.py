@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from app.database.base import Base
 
 # Loading multiple environments from the file
-load_dotenv()
+load_dotenv(os.getenv("ENV_FILE", ".env"))
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
