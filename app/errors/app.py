@@ -18,7 +18,7 @@ class AppError(Exception):
             self.detail = self.detail % args
         if kwargs:
             self.detail = self.detail % kwargs
-        super().__init__(self.message)
+        super().__init__(self.detail)
 
     def to_schema(self) -> AppErrorSchema:
         return AppErrorSchema(

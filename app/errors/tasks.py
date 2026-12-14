@@ -8,10 +8,10 @@ from .app import AppError
 class TaskNotFound(AppError):
     status_code = status.HTTP_404_NOT_FOUND
     error_code = "task_not_found"
-    message = "Tarefa não encontrada."
+    detail = "Tarefa não encontrada."
 
 
 class TaskIsAlreadyCompleted(AppError):
     status_code = status.HTTP_409_CONFLICT
     error_code = "task_is_alread_completed"
-    message = "Esta tarefa já foi concluída."
+    detail = "Esta tarefa já foi concluída."
