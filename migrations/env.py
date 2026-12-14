@@ -9,16 +9,13 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 from dotenv import load_dotenv
 
+from app.core.settings import settings
 from app.database.base import Base
-
-# Loading multiple environments from the file
-load_dotenv(os.getenv("ENV_FILE", ".env"))
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-database_url = os.getenv("DATABASE_URL", "sqlite:///app.db").replace("%", "%%")
-config.set_main_option("sqlalchemy.url", database_url)
+config.set_main_option("sqlalchemy.url", settings.database_url.get_secret_value())
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
