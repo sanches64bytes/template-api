@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Iniciailização do projeto"""
+"""Ponto de entrada da API."""
 
 from routers.api import api
 
