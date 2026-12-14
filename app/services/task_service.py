@@ -6,6 +6,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Task
 from app.schemas.tasks import CreateTaskSchema
 from app.repositories import TaskRepository
+from app.errors.tasks import (
+    TaskNotFound,
+    TaskIsAlreadyCompleted
+)
 
 
 class TaskService:
@@ -14,6 +18,8 @@ class TaskService:
 
     async def fetch_task(self, task_id: UUID) -> Task:
         task = await self.task_repository.get(task_id)
+        if task is None:
+            raise TaskNotFound()
         return task
     
     async def create_task(self, schema: CreateTaskSchema) -> Task:
@@ -23,6 +29,8 @@ class TaskService:
 
     async def complete_task(self, task_id: UUID) -> Task:
         task = await self.task_repository.get(task_id)
+        if task.is_completed:
+            raise TaskIsAlreadyCompleted()
         task.complete()
         await self.task_repository.update(task)
         return task
