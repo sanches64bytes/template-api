@@ -1,4 +1,4 @@
-"""Modelo de exemplo de implementação, você pode excluir."""
+"""Demonstra como definir um modelo e pode ser removido ao adaptar o projeto."""
 
 from datetime import datetime, UTC
 

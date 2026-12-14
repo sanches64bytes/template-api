@@ -1,3 +1,5 @@
+"""Demonstra como implementar um repositório e pode ser removido ao adaptar o projeto."""
+
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
