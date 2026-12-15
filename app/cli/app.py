@@ -1,4 +1,5 @@
 import subprocess
+import sys
 from typing import Annotated
 
 import typer
@@ -23,9 +24,8 @@ def run(
     """Inicia o servidor da API em modo de desenvolvimento."""
     subprocess.run(
         [
-            "uv",
-            "run",
-            "uvicorn",
+            sys.executable,
+            "-muvicorn",
             "main:api",
             "--host",
             host,
@@ -41,10 +41,10 @@ def run(
 def check():
     """Analisa, corrige e formata o código do projeto conforme os padrões configurados."""
     commands = [
-        ["uv", "run", "ruff", "check", ".", "--fix"],
+        [sys.executable, "-m", "ruff", "check", ".", "--fix"],
         [
-            "uv",
-            "run",
+            sys.executable,
+            "-m",
             "ruff",
             "format",
             ".",
