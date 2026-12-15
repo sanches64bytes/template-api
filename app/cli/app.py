@@ -2,6 +2,7 @@ import typer
 
 from app.core.version import __version__
 
+
 app = typer.Typer()
 
 
