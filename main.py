@@ -2,6 +2,9 @@
 """Ponto de entrada da CLI, que executa comandos a partir dos argumentos do terminal."""
 
 from app import cli
+from app.routers.api import api
+
+__all__ = ("cli", "api")
 
 
 def main():
