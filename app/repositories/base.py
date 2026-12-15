@@ -9,13 +9,13 @@ class BaseRepository[
     ModelT: Base,
     IdT
 ]:
+    model: type[ModelT]
+    
     def __init__(
         self,
         session: AsyncSession,
-        model: ModelT
     ):
         self.session = session
-        self.model = model
 
     async def create(self, model: ModelT) -> ModelT:
         self.session.add(model)
