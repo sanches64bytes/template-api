@@ -9,8 +9,3 @@ app = typer.Typer()
 def version():
     """Exibe a versão atual do projeto no terminal."""
     typer.echo(__version__)
-
-
-@app.command("hello")
-def hello():
-    typer.echo("Olá, mundo!")
