@@ -22,7 +22,7 @@ def run(
     port: Annotated[int, typer.Argument(help=_("Porta de escuta da API."))] = 8080,
 ):
     """Inicia o servidor da API em modo de desenvolvimento."""
-    subprocess.run(
+    result = subprocess.run(
         [
             sys.executable,
             "-muvicorn",
@@ -35,6 +35,7 @@ def run(
         ],
         env={"ENV_FILE": ".env.dev"},
     )
+    raise typer.Exit(code=result.returncode)
 
 
 @app.command("check")
@@ -51,4 +52,12 @@ def check():
         ],
     ]
     for command in commands:
-        subprocess.run(command)
+        result = subprocess.run(command)
+    raise typer.Exit(code=result.returncode)
+
+
+@app.command("test")
+def test():
+    """Executa a suíte de testes automatizados do projeto."""
+    result = subprocess.run(["uv", "run", "pytest"])
+    raise typer.Exit(code=result.returncode)
