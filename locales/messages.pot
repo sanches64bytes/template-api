@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 11:28-0300\n"
+"POT-Creation-Date: 2026-12-15 11:40-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,6 +23,22 @@ msgstr ""
 
 #: app/errors/app.py:11
 msgid "Ocorreu um erro interno"
+msgstr ""
+
+#: app/errors/task.py:10
+msgid "A tarefa solicitada não foi encontrada."
+msgstr ""
+
+#: app/errors/task.py:16
+msgid "A tarefa já foi concluída."
+msgstr ""
+
+#: app/routers/v1/task.py:34 app/routers/v1/task.py:51
+msgid "Tarefa não encotrada."
+msgstr ""
+
+#: app/routers/v1/task.py:55
+msgid "Tarefa já concluida."
 msgstr ""
 
 #: app/schemas/app.py:8

@@ -2,7 +2,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.repositories.task_repository import TaskRepository
+from app.repositories.task import TaskRepository
 from app.models.task  import Task
 from app.schemas.task import InputTask
 from app.errors.task import TaskNotFound, TaskIsAlreadyCompleted

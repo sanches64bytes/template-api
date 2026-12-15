@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from app.models import Task
-from .base_repository import BaseRepository
+from .base import BaseRepository
 
 
 class TaskRepository(BaseRepository[Task, UUID]):

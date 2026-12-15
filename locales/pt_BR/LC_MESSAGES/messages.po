@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 11:28-0300\n"
+"POT-Creation-Date: 2026-12-15 11:40-0300\n"
 "PO-Revision-Date: 2026-12-15 11:29-0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -26,6 +26,22 @@ msgstr "Arquivo pyproject.toml não encontrado."
 #: app/errors/app.py:11
 msgid "Ocorreu um erro interno"
 msgstr "Ocorreu um erro interno"
+
+#: app/errors/task.py:10
+msgid "A tarefa solicitada não foi encontrada."
+msgstr "A tarefa solicitada não foi encontrada."
+
+#: app/errors/task.py:16
+msgid "A tarefa já foi concluída."
+msgstr "A tarefa já foi concluída."
+
+#: app/routers/v1/task.py:34 app/routers/v1/task.py:51
+msgid "Tarefa não encotrada."
+msgstr "Tarefa não encontrada."
+
+#: app/routers/v1/task.py:55
+msgid "Tarefa já concluida."
+msgstr "Tarefa já concluída."
 
 #: app/schemas/app.py:8
 msgid "Código de erro."

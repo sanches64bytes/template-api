@@ -2,6 +2,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, status
 
+from app.core.i18n import gettext as _
 from app.dependencies.database import DatabaseSession
 from app.schemas.app import AppErrorSchema
 from app.schemas.task import InputTask, ReadTask
@@ -30,7 +31,7 @@ async def create_task(payload: InputTask, session: DatabaseSession):
     responses={
         404: {
             'model': AppErrorSchema,
-            'description': 'Tarefa não encotrada.'
+            'description': _('Tarefa não encotrada.')
         }
     }
 )
@@ -47,11 +48,11 @@ async def fetch_task(task_id: UUID, session: DatabaseSession):
     responses={
         404: {
             'model': AppErrorSchema,
-            'description': 'Tarefa não encotrada.'
+            'description': _('Tarefa não encotrada.')
         },
         409: {
             'model': AppErrorSchema,
-            'description': 'Tarefa já concluida.'
+            'description': _('Tarefa já concluida.')
         }
     }
 )
