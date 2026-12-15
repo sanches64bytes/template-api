@@ -1,4 +1,4 @@
 """Modelos que representam as entidades do banco de dados."""
 
 
-__all__ = ...
+__all__ = ()
