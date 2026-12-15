@@ -1,7 +1,7 @@
 [project]
-name = "template-api"
-version = "1.0.0"
-description = "Modelo de projeto para agilizar a criação de APIs."
+name = "meu-projeto"
+version = "0.1.0"
+description = "Descrição do meu novo projeto"
 readme = "README.md"
 authors = [
     { name = "Nome do autor", email = "autor@exemplo.com" }
