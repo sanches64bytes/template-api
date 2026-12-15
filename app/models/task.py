@@ -1,30 +1,21 @@
 from datetime import UTC, datetime
 
-from sqlalchemy import String, Text, DateTime
+from sqlalchemy import DateTime, String, Text
 from sqlalchemy.orm import MappedColumn, mapped_column
 
-from app.database.base   import Base
-from app.database.mixins import UUIDMixin, TimestampMixin
+from app.database.base import Base
+from app.database.mixins import TimestampMixin, UUIDMixin
 
 
 class Task(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "tasks"
-    
-    name: MappedColumn[str] = mapped_column(
-        String(256),
-        nullable=False
-    )
 
-    description: MappedColumn[str | None] = mapped_column(
-        Text(),
-        nullable=True,
-        default=None
-    )
+    name: MappedColumn[str] = mapped_column(String(256), nullable=False)
+
+    description: MappedColumn[str | None] = mapped_column(Text(), nullable=True, default=None)
 
     completed_at: MappedColumn[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
-        default=None
+        DateTime(timezone=True), nullable=True, default=None
     )
 
     @property

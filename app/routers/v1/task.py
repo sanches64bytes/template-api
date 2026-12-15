@@ -8,15 +8,10 @@ from app.schemas.app import AppErrorSchema
 from app.schemas.task import InputTask, ReadTask
 from app.services.task import TaskService
 
-
 router = APIRouter(tags=["task"])
 
 
-@router.post(
-    "/create/",
-    response_model=ReadTask,
-    status_code=status.HTTP_201_CREATED
-)
+@router.post("/create/", response_model=ReadTask, status_code=status.HTTP_201_CREATED)
 async def create_task(payload: InputTask, session: DatabaseSession):
     service = TaskService(session)
     instance = await service.create_task(payload)
@@ -28,12 +23,7 @@ async def create_task(payload: InputTask, session: DatabaseSession):
     "/{task_id}/",
     status_code=status.HTTP_200_OK,
     response_model=ReadTask,
-    responses={
-        404: {
-            'model': AppErrorSchema,
-            'description': _('Tarefa não encotrada.')
-        }
-    }
+    responses={404: {"model": AppErrorSchema, "description": _("Tarefa não encotrada.")}},
 )
 async def fetch_task(task_id: UUID, session: DatabaseSession):
     service = TaskService(session)
@@ -46,15 +36,9 @@ async def fetch_task(task_id: UUID, session: DatabaseSession):
     status_code=status.HTTP_200_OK,
     response_model=ReadTask,
     responses={
-        404: {
-            'model': AppErrorSchema,
-            'description': _('Tarefa não encotrada.')
-        },
-        409: {
-            'model': AppErrorSchema,
-            'description': _('Tarefa já concluida.')
-        }
-    }
+        404: {"model": AppErrorSchema, "description": _("Tarefa não encotrada.")},
+        409: {"model": AppErrorSchema, "description": _("Tarefa já concluida.")},
+    },
 )
 async def complete_task(task_id: UUID, session: DatabaseSession):
     service = TaskService(session)

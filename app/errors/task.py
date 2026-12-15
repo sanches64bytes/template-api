@@ -1,6 +1,7 @@
 from fastapi import status
 
 from app.core.i18n import gettext as _
+
 from .app import AppError
 
 
