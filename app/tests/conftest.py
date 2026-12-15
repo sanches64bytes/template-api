@@ -1,7 +1,7 @@
 from collections.abc import AsyncIterator
 
 import pytest_asyncio
-from httpx import AsyncClient, AsyncHTTPTransport
+from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.database import Base, get_session
@@ -20,7 +20,7 @@ async def session() -> AsyncIterator[AsyncSession]:
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
 
-        async with session_factory as session:
+        async with session_factory() as session:
             yield session
     finally:
         await engine.dispose()
@@ -37,7 +37,7 @@ async def client(session: AsyncSession) -> AsyncIterator[AsyncClient]:
 
     try:
         async with AsyncClient(
-            transport=AsyncHTTPTransport(app=api), base_url="http://test"
+            transport=ASGITransport(app=api), base_url="http://test"
         ) as client:
             yield client
     finally:
