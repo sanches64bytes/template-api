@@ -20,7 +20,7 @@ if LANGUAGE_CODE not in LANGUAGES:
 
 # Define o diretório onde os arquivos de tradução são armazenados.
 
-LOCALE_PATH = Path(__name__).resolve().parents[1] / "locales"
+LOCALE_PATH = Path("locales")
 
 # Inicializa o sistema de tradução com as configurações de idioma da aplicação.
 
