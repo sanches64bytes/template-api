@@ -4,6 +4,19 @@ from app.database.base import Base
 
 
 class BaseRepository[ModelT: Base, IdT]:
+    """
+    Repositório base genérico que fornece operações CRUD comuns
+    aos modelos da aplicação.
+
+    Centraliza a lógica de acesso e manipulação de dados, permitindo
+    a reutilização de código e eliminando a necessidade de implementar
+    as mesmas operações em cada repositório.
+
+    Type Parameters:
+        ModelT: Tipo do modelo SQLAlchemy gerenciado pelo repositório.
+        IdT: Tipo do identificador do modelo.
+    """
+
     def __init__(self, session: AsyncSession, model: ModelT):
         self.session = session
         self.model = model
