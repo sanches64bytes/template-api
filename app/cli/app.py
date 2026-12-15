@@ -17,9 +17,7 @@ def version():
 
 @app.command("dev")
 def run(
-    host: Annotated[
-        str, typer.Argument(help=_("Endereço de escuta da API."))
-    ] = "127.0.0.1",
+    host: Annotated[str, typer.Argument(help=_("Endereço de escuta da API."))] = "127.0.0.1",
     port: Annotated[int, typer.Argument(help=_("Porta de escuta da API."))] = 8080,
 ):
     """Inicia o servidor da API em modo de desenvolvimento."""
@@ -37,3 +35,20 @@ def run(
         ],
         env={"ENV_FILE": ".env.dev"},
     )
+
+
+@app.command("check")
+def check():
+    """Analisa, corrige e formata o código do projeto conforme os padrões configurados."""
+    commands = [
+        ["uv", "run", "ruff", "check", ".", "--fix"],
+        [
+            "uv",
+            "run",
+            "ruff",
+            "format",
+            ".",
+        ],
+    ]
+    for command in commands:
+        subprocess.run(command)
