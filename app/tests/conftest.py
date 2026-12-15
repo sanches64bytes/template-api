@@ -1,7 +1,7 @@
 from collections.abc import AsyncIterator
 
 import pytest_asyncio
-from httpx import AsyncClient, ASGITransport
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.database import Base, get_session
@@ -36,9 +36,7 @@ async def client(session: AsyncSession) -> AsyncIterator[AsyncClient]:
     api.dependency_overrides[get_session] = override_session
 
     try:
-        async with AsyncClient(
-            transport=ASGITransport(app=api), base_url="http://test"
-        ) as client:
+        async with AsyncClient(transport=ASGITransport(app=api), base_url="http://test") as client:
             yield client
     finally:
         api.dependency_overrides.pop(get_session, None)
