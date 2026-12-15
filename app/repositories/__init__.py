@@ -1,8 +1,8 @@
 """Repositórios que gerenciam as operações CRUD das entidades do banco de dados."""
 
-from .task_repository import TaskRepository
+from .base import BaseRepository
 
 
 __all__ = (
-    "TaskRepository",
+    "BaseRepository",
 )
