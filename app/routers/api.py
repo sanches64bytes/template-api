@@ -8,7 +8,7 @@ from app.errors.app import AppError
 
 api = FastAPI(
     debug=settings.debug,
-    version=__version__
+    version=__version__,
 )
 
 api.include_router(v1.router, prefix="/v1", tags=["v1"])
