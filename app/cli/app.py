@@ -18,8 +18,12 @@ def version():
 
 @app.command("dev")
 def run(
-    host: Annotated[str, typer.Argument(help=_("Endereço de escuta da API."))] = "127.0.0.1",
-    port: Annotated[int, typer.Argument(help=_("Porta de escuta da API."))] = 8080,
+    host: Annotated[
+        str, typer.Argument(help=_("Endereço de escuta da API."))
+    ] = "127.0.0.1",
+    port: Annotated[
+        int, typer.Argument(help=_("Porta de escuta da API."))
+    ] = 8080,
 ):
     """Inicia o servidor da API em modo de desenvolvimento."""
     subprocess.run(
