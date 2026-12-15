@@ -1,4 +1,4 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 
 from sqlalchemy import DateTime
 from sqlalchemy.orm import Mapped, mapped_column
@@ -6,11 +6,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 class SoftDeleteMixin:
     """Adiciona um campo que sinaliza a exclusão lógica do registro e permite sua restauração."""
-    
+
     deleted_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
-        default=None
+        DateTime(timezone=True), nullable=True, default=None
     )
 
     @property

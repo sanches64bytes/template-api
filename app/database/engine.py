@@ -2,8 +2,4 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.core.settings import settings
 
-
-engine = create_async_engine(
-    settings.database_url.get_secret_value(),
-    pool_pre_ping=True
-)
+engine = create_async_engine(settings.database_url.get_secret_value(), pool_pre_ping=True)

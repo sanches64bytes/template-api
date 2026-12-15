@@ -1,8 +1,7 @@
 import os
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
-
 from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -10,9 +9,7 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr("sqlite+aiosqlite:///database.db")
     language_code: str = "pt-br"
 
-    model_config = SettingsConfigDict(
-        env_file=os.getenv("ENV_FILE", ".env")
-    )
+    model_config = SettingsConfigDict(env_file=os.getenv("ENV_FILE", ".env"))
 
 
 settings = Settings()

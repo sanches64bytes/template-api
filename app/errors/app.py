@@ -10,11 +10,7 @@ class AppError(Exception):
     error_code: str = "internal_server_error"
     detail: str = _("Ocorreu um erro interno")
 
-    def __init__(
-        self,
-        *args,
-        **kwargs
-    ):
+    def __init__(self, *args, **kwargs):
         if args:
             self.detail = self.detail % args
         if kwargs:
@@ -22,15 +18,7 @@ class AppError(Exception):
         super().__init__(self.detail)
 
     def to_schema(self) -> AppErrorSchema:
-        return AppErrorSchema(
-            error_code=self.error_code,
-            detail=self.detail
-        )
-    
-    def to_response(self) -> JSONResponse:
-        return JSONResponse(
-            self.to_schema().model_dump(),
-            status_code=self.status_code
-        )
+        return AppErrorSchema(error_code=self.error_code, detail=self.detail)
 
-    
+    def to_response(self) -> JSONResponse:
+        return JSONResponse(self.to_schema().model_dump(), status_code=self.status_code)
