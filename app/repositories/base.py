@@ -1,3 +1,6 @@
+from collections.abc import Sequence
+
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.base import Base
@@ -29,6 +32,11 @@ class BaseRepository[ModelT: Base, IdT]:
 
     async def get(self, id: IdT) -> ModelT | None:
         return await self.session.get(self.model, id)
+
+    async def list(self) -> Sequence[ModelT]:
+        statement = select(self.model)
+        result = await self.session.scalars(statement)
+        return result.all()
 
     async def update(self, model: ModelT, **fields) -> ModelT | None:
         for name, value in fields.items():
