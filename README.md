@@ -32,6 +32,52 @@ A aplicação FastAPI está em `app/routers/api.py`. O router de `app/routers/v1
 
 Para consultar uma implementação mais completa, veja a [branch de exemplo de tarefas](../../tree/example-task-1).
 
+## Traduções
+
+Defina `LANGUAGE_CODE=en` no `.env` para usar inglês ou `LANGUAGE_CODE=pt-br` para usar português do Brasil, o idioma padrão. A configuração vale para toda a aplicação. Reinicie a API após alterar o idioma ou recompilar as traduções.
+
+### Traduzir novas mensagens
+
+1. Marque as mensagens no código com `gettext`. Use o texto original em português como chave de tradução.
+
+   ```python
+   from app.core.i18n import gettext as _
+
+   mensagem = _("Tarefa não encontrada.")
+   ```
+
+2. Na raiz do projeto, extraia as mensagens para `locales/messages.pot` e atualize os catálogos existentes.
+
+   ```bash
+   uv run pybabel extract -F babel.cfg -o locales/messages.pot app
+   uv run pybabel update -i locales/messages.pot -d locales
+   ```
+
+3. Preencha o `msgstr` de cada mensagem em `locales/pt_BR/LC_MESSAGES/messages.po` e `locales/en/LC_MESSAGES/messages.po`. Mantenha o `msgid` igual ao texto do código. Se uma entrada estiver marcada com `#, fuzzy`, revise a tradução e remova a marcação para que ela seja compilada. Quando uma tradução estiver indisponível, a API exibe o texto original.
+
+   Exemplo de entrada no catálogo em inglês.
+
+   ```po
+   msgid "Tarefa não encontrada."
+   msgstr "Task not found."
+   ```
+
+4. Compile os catálogos. O comando gera os arquivos `messages.mo` que a API lê ao iniciar.
+
+   ```bash
+   uv run pybabel compile -d locales
+   ```
+
+### Adicionar outro idioma
+
+Depois de extrair as mensagens, inicialize um catálogo com o código do novo idioma. Para espanhol, use `es`.
+
+```bash
+uv run pybabel init -i locales/messages.pot -d locales -l es
+```
+
+Adicione `"es": "Español"` ao dicionário `LANGUAGES` em `app/core/i18n.py`, preencha `locales/es/LC_MESSAGES/messages.po` e compile os catálogos. Defina `LANGUAGE_CODE=es` no `.env` e reinicie a API.
+
 ## Gerar o `AGENTS.md`
 
 Depois de adaptar o template ao seu projeto, use este prompt para pedir a um agente de código que documente a arquitetura, os comandos e as convenções do repositório.

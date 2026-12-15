@@ -20,17 +20,17 @@ msgstr ""
 
 #: app/core/project.py:13
 msgid "Arquivo pyproject.toml não encontrado."
-msgstr ""
+msgstr "The pyproject.toml file was not found."
 
 #: app/errors/app.py:11
 msgid "Ocorreu um erro interno"
-msgstr ""
+msgstr "An internal error occurred"
 
 #: app/schemas/app.py:8
 msgid "Código de erro."
-msgstr ""
+msgstr "Error code."
 
 #: app/schemas/app.py:12
 msgid "Descrição do erro."
-msgstr ""
+msgstr "Error description."
 
