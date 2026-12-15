@@ -10,6 +10,13 @@ from app.core.version import __version__
 app = typer.Typer()
 
 
+def run_module(module, *args, env: subprocess._ENV | None = None):
+    args = map(str, args)
+    result = subprocess.run([sys.executable, "-m", module, *args], env=env)
+    if result.returncode != 0:
+        raise typer.Exit(code=result.returncode)
+
+
 @app.command("version")
 def version():
     """Exibe a versão atual do projeto no terminal."""
@@ -22,42 +29,39 @@ def run(
     port: Annotated[int, typer.Argument(help=_("Porta de escuta da API."))] = 8080,
 ):
     """Inicia o servidor da API em modo de desenvolvimento."""
-    result = subprocess.run(
-        [
-            sys.executable,
-            "-muvicorn",
-            "main:api",
-            "--host",
-            host,
-            "--port",
-            str(port),
-            "--reload",
-        ],
+    run_module(
+        "uvicorn",
+        "main:api",
+        "--host",
+        host,
+        "--port",
+        port,
+        "--reload",
         env={"ENV_FILE": ".env.dev"},
     )
-    raise typer.Exit(code=result.returncode)
 
 
 @app.command("check")
 def check():
     """Analisa, corrige e formata o código do projeto conforme os padrões configurados."""
-    commands = [
-        [sys.executable, "-m", "ruff", "check", ".", "--fix"],
-        [
-            sys.executable,
-            "-m",
-            "ruff",
-            "format",
-            ".",
-        ],
-    ]
-    for command in commands:
-        result = subprocess.run(command)
-    raise typer.Exit(code=result.returncode)
+    run_module("ruff", "check", ".", "--fix")
+    run_module("ruff", "format", ".")
 
 
 @app.command("test")
 def test():
     """Executa a suíte de testes automatizados do projeto."""
-    result = subprocess.run(["uv", "run", "pytest"])
-    raise typer.Exit(code=result.returncode)
+    run_module("pytest")
+
+
+@app.command("makemigrations")
+def makemigrations(message: Annotated[str, typer.Option("--message", "-m")]):
+    """Gera automaticamente uma migração com base nas alterações dos modelos."""
+    run_module("alembic", "revision", "--autogenerate", "-m", f'"{message}"')
+
+
+@app.command("migrate")
+def migrate():
+    """Aplica as migrações pendentes ao banco de dados e exibe a revisão atual."""
+    run_module("alembic", "upgrade", "head")
+    run_module("alembic", "current")
