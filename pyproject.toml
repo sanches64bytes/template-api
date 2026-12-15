@@ -22,4 +22,5 @@ dependencies = [
 [dependency-groups]
 dev = [
     "babel>=2.19.0",
+    "ruff>=0.17.7",
 ]

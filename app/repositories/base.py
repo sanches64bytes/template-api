@@ -5,15 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.base import Base
 
 
-class BaseRepository[
-    ModelT: Base,
-    IdT
-]:
-    def __init__(
-        self,
-        session: AsyncSession,
-        model: ModelT
-    ):
+class BaseRepository[ModelT: Base, IdT]:
+    def __init__(self, session: AsyncSession, model: ModelT):
         self.session = session
         self.model = model
 
@@ -33,7 +26,6 @@ class BaseRepository[
         await self.session.refresh(model)
         return model
 
-    async def delete(self, model: ModelT):        
+    async def delete(self, model: ModelT):
         await self.session.delete(model)
         await self.session.flush()
-        

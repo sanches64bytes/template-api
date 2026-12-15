@@ -7,10 +7,7 @@ from .settings import settings
 
 # Define os idiomas suportados pela aplicação.
 
-LANGUAGES = {
-    "pt-br": "Português",
-    "en": "English"
-}
+LANGUAGES = {"pt-br": "Português", "en": "English"}
 
 # Carrega e valida o código do idioma configurado.
 
@@ -28,7 +25,7 @@ translation = gettext_lib.translation(
     domain="messages",
     localedir=LOCALE_PATH,
     languages=[LANGUAGE_CODE.replace("-", "_")],
-    fallback=True
+    fallback=True,
 )
 
 # Define as funções de tradução da aplicação.
@@ -36,6 +33,7 @@ translation = gettext_lib.translation(
 # optamos por encapsulá-los em funções próprias para fornecer uma
 # documentação mais clara, parâmetros mais descritivos e uma interface
 # mais intuitiva durante o desenvolvimento.
+
 
 def gettext(message: str) -> str:
     """
@@ -51,11 +49,7 @@ def gettext(message: str) -> str:
     return translation.gettext(message)
 
 
-def ngettext(
-    singular: str,
-    plural: str,
-    count: int
-) -> str:
+def ngettext(singular: str, plural: str, count: int) -> str:
     """
     Traduz a mensagem para o idioma configurado na aplicação,
     selecionando a forma singular ou plural conforme a quantidade
@@ -72,11 +66,7 @@ def ngettext(
             ou a mensagem original correspondente caso não exista
             uma tradução disponível.
     """
-    return translation.ngettext(
-        singular,
-        plural,
-        count
-    )
+    return translation.ngettext(singular, plural, count)
 
 
 def pgettext(context: str, message: str) -> str:
@@ -97,12 +87,7 @@ def pgettext(context: str, message: str) -> str:
     return translation.pgettext(context, message)
 
 
-def npgettext(
-    context: str,
-    singular: str,
-    plural: str,
-    count: int
-) -> str:
+def npgettext(context: str, singular: str, plural: str, count: int) -> str:
     """
     Traduz a mensagem para o idioma configurado na aplicação,
     considerando o contexto em que ela é utilizada e as regras
@@ -121,9 +106,4 @@ def npgettext(
             de pluralização adequada ou a mensagem original
             correspondente caso não exista uma tradução disponível.
     """
-    return translation.npgettext(
-        context,
-        singular,
-        plural,
-        count
-    )
+    return translation.npgettext(context, singular, plural, count)

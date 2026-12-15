@@ -21,14 +21,20 @@ def run(
     host: Annotated[
         str, typer.Argument(help=_("Endereço de escuta da API."))
     ] = "127.0.0.1",
-    port: Annotated[
-        int, typer.Argument(help=_("Porta de escuta da API."))
-    ] = 8080,
+    port: Annotated[int, typer.Argument(help=_("Porta de escuta da API."))] = 8080,
 ):
     """Inicia o servidor da API em modo de desenvolvimento."""
     subprocess.run(
-        ["uv", "run", "uvicorn", "main:api", "--host", host, "--port", str(port), "--reload"],
-        env={
-            'ENV_FILE': '.env.dev'
-        }
+        [
+            "uv",
+            "run",
+            "uvicorn",
+            "main:api",
+            "--host",
+            host,
+            "--port",
+            str(port),
+            "--reload",
+        ],
+        env={"ENV_FILE": ".env.dev"},
     )
