@@ -1,11 +1,10 @@
-import typer
 import subprocess
-
 from typing import Annotated
+
+import typer
 
 from app.core.i18n import gettext as _
 from app.core.version import __version__
-
 
 app = typer.Typer()
 

@@ -1,7 +1,6 @@
 import tomllib
-
-from typing import Any
 from pathlib import Path
+from typing import Any
 
 from .i18n import gettext as _
 

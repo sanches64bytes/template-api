@@ -1,9 +1,7 @@
 import gettext as gettext_lib
-
 from pathlib import Path
 
 from .settings import settings
-
 
 # Define os idiomas suportados pela aplicação.
 
