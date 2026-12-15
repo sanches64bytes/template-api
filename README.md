@@ -1,4 +1,4 @@
 # Lista de exemplos
 
-(Tarefas)[../../tree/example-task-1]
+[Tarefas](../../tree/example-task-1)
 
